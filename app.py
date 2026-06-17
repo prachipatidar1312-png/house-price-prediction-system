@@ -19,14 +19,16 @@ class HousePriceHandler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/":
             self._send_file(STATIC / "index.html", "text/html; charset=utf-8")
-        elif path == "/styles.css":
+        elif path in {"/styles.css", "/static/styles.css"}:
             self._send_file(STATIC / "styles.css", "text/css; charset=utf-8")
-        elif path == "/app.js":
+        elif path in {"/app.js", "/static/app.js"}:
             self._send_file(STATIC / "app.js", "application/javascript; charset=utf-8")
         elif path == "/api/model":
             self._send_json({"metrics": MODEL.metrics})
-        else:
+        elif path.startswith("/api/"):
             self.send_error(404, "Not found")
+        else:
+            self._send_file(STATIC / "index.html", "text/html; charset=utf-8")
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
