@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>House Price Prediction System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Mini ML Project</p>
+          <h1>House Price Prediction System</h1>
+          <p class="summary">Estimate a home value from size, rooms, age, parking, furnishing, and location distance.</p>
+        </div>
+        <div class="metric-strip" aria-label="Model metrics">
+          <div>
+            <span id="r2Score">--</span>
+            <small>R2 score</small>
+          </div>
+          <div>
+            <span id="maeScore">--</span>
+            <small>MAE</small>
+          </div>
+          <div>
+            <span id="sampleCount">--</span>
+            <small>Samples</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="predictForm" class="panel input-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Property Inputs</p>
+              <h2>Valuation Details</h2>
+            </div>
+            <button class="icon-button" type="button" id="resetButton" title="Reset inputs" aria-label="Reset inputs">↺</button>
+          </div>
+
+          <label>
+            <span>Built-up area</span>
+            <strong><output id="areaOut">1450</output> sq ft</strong>
+            <input name="area_sqft" id="area_sqft" type="range" min="350" max="6000" step="10" value="1450" />
+          </label>
+
+          <div class="field-grid">
+            <label>
+              <span>Bedrooms</span>
+              <input name="bedrooms" type="number" min="1" max="6" step="1" value="3" />
+            </label>
+            <label>
+              <span>Bathrooms</span>
+              <input name="bathrooms" type="number" min="1" max="6" step="1" value="2" />
+            </label>
+            <label>
+              <span>Age</span>
+              <input name="age_years" type="number" min="0" max="60" step="1" value="8" />
+            </label>
+            <label>
+              <span>Distance</span>
+              <input name="distance_km" type="number" min="0.2" max="35" step="0.1" value="6.5" />
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Parking slots</span>
+              <input name="parking" type="number" min="0" max="4" step="1" value="1" />
+            </label>
+            <label>
+              <span>Furnishing</span>
+              <select name="furnishing">
+                <option value="0">Unfurnished</option>
+                <option value="1" selected>Semi furnished</option>
+                <option value="2">Fully furnished</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">Predict Price</button>
+        </form>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Prediction</p>
+              <h2>Estimated Market Value</h2>
+            </div>
+            <span class="status-pill" id="confidence">--</span>
+          </div>
+
+          <div class="price-card">
+            <small>Predicted price</small>
+            <strong id="price">Rs -- lakh</strong>
+            <span id="range">Range: --</span>
+          </div>
+
+          <div class="visual-band">
+            <div class="house-art" aria-hidden="true">
+              <div class="roof"></div>
+              <div class="home">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="bars" id="bars"></div>
+          </div>
+
+          <div class="factors">
+            <h3>Top Value Drivers</h3>
+            <div id="factorList" class="factor-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
